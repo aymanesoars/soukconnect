@@ -19,7 +19,7 @@ def test_un_produit_garde_ses_attributs():
     assert huile.stock == 10
 
 
-@pytest.mark.parametrize("sku", ["arg-250", "ARG250", "AR-250", "ARG-1", ""])
+@pytest.mark.parametrize("sku", ["arg-250", "ARG250", "AR-250", "ARG-1", "ARG-١٢", ""])
 def test_un_sku_mal_forme_est_refuse(sku):
     with pytest.raises(ValueError):
         ProduitEnStock(sku, "Huile", Decimal("10"))
@@ -33,6 +33,22 @@ def test_un_prix_negatif_ou_nul_est_refuse():
 def test_un_prix_en_float_est_refuse():
     with pytest.raises(TypeError):
         ProduitEnStock("ARG-250", "Huile", 149.90)
+
+
+@pytest.mark.parametrize("prix", [Decimal("NaN"), Decimal("Infinity"), Decimal("-Infinity")])
+def test_un_prix_non_fini_est_refuse(prix):
+    with pytest.raises(ValueError):
+        ProduitEnStock("ARG-250", "Huile", prix)
+
+
+def test_un_poids_en_float_est_refuse():
+    with pytest.raises(TypeError):
+        ProduitEnStock("ARG-250", "Huile", Decimal("10"), poids_kg=1.5)
+
+
+def test_un_poids_non_fini_est_refuse():
+    with pytest.raises(ValueError):
+        ProduitEnStock("ARG-250", "Huile", Decimal("10"), poids_kg=Decimal("Infinity"))
 
 
 def test_reserver_diminue_le_stock():
