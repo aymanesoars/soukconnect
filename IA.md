@@ -19,3 +19,24 @@
 - Les membres du binôme, les relecteurs, la PR, la protection de `main`, la résolution de conflit
   et l'indicateur DORA restent à renseigner/réaliser avec l'équipe. Le Quality Gate SonarQube
   nécessite encore un projet connecté et ses paramètres GitHub.
+
+# TP8 - API, interface et assistant
+
+- La branche TP8 est basée sur la branche TP7 `feature/us-33-recherche`, car `main` n'intègre pas
+  encore les prérequis TP6/TP7.
+- L'IA a aidé à implémenter les dépôts, services, DTO, routes, tests d'intégration et l'assistant
+  RAG. La revue humaine et la Quality Gate distante restent à faire.
+- Ollama est facultatif côté serveur (`SOUK_IA=ollama`); l'interface Stitch appelle uniquement
+  l'API SoukConnect et ne se connecte pas à Ollama.
+- Les écrans reprennent le système visuel Warm Atelier de l'archive Stitch fournie; les illustrations
+  de produits sont des SVG locaux.
+- Les documents FAQ et le jeu d'évaluation officiels indiqués par le sujet n'étaient pas joints.
+  Les données actuellement dans `donnees/` sont des exemples de démonstration à remplacer si le
+  Product Owner fournit les documents du cours.
+- Validation locale : 190 tests passés, couverture 94,73 %, Ruff lint/formatage réussis, contrôle
+  syntaxique JavaScript réussi et navigation/recherche/panier/assistant vérifiés dans le navigateur.
+- L'évaluation du jeu local de 14 questions donne hit@1 = 100 % et hit@3 = 100 %. Ce jeu est un
+  exemple rédigé ici, pas le fichier officiel du cours. Le total de 190 tests ne comprend pas les
+  scénarios des cinq autres stories TP7; les 206 tests de référence du TP8 supposent les six stories.
+- Données et paiements de démonstration uniquement : dépôts en mémoire, identité non authentifiée,
+  carte simulée, suivi transporteur et politique de retour non implémentés.
