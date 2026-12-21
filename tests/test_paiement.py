@@ -101,3 +101,17 @@ def test_on_ne_debite_pas_deux_fois():
     with pytest.raises(TransitionInterdite):
         commande.payer(carte)
     assert len(passerelle.operations) == 1
+
+
+@pytest.mark.parametrize("montant", [Decimal("NaN"), Decimal("Infinity"), Decimal("-Infinity")])
+def test_un_montant_non_fini_est_refuse_par_tous_les_moyens(montant):
+    for moyen in moyens_de_paiement():
+        with pytest.raises(ValueError):
+            moyen.payer(montant)
+
+
+@pytest.mark.parametrize("montant", [100, 100.0])
+def test_un_montant_non_decimal_est_refuse_par_tous_les_moyens(montant):
+    for moyen in moyens_de_paiement():
+        with pytest.raises(TypeError):
+            moyen.payer(montant)

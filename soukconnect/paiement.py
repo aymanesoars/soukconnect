@@ -34,8 +34,10 @@ class MoyenPaiement(ABC):
 
     @staticmethod
     def _verifier_montant(montant: Decimal) -> None:
-        if montant <= 0:
-            raise ValueError("Le montant à payer doit être strictement positif")
+        if not isinstance(montant, Decimal):
+            raise TypeError("Le montant à payer doit être un Decimal")
+        if not montant.is_finite() or montant <= 0:
+            raise ValueError("Le montant à payer doit être fini et strictement positif")
 
 
 # --- La passerelle bancaire : une dépendance externe, cachée derrière une interface ---
