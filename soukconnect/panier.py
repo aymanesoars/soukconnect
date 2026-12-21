@@ -54,7 +54,8 @@ class Panier:
         verifier_quantite(quantite)
         nouvelle_quantite = self.quantite_de(produit) + quantite
         if not produit.est_disponible(nouvelle_quantite):
-            raise StockInsuffisant(produit.sku, nouvelle_quantite, produit.stock)
+            disponible = getattr(produit, "stock", 0)
+            raise StockInsuffisant(produit.sku, nouvelle_quantite, disponible)
         if produit.sku in self._lignes:
             self._lignes[produit.sku].quantite = nouvelle_quantite
         else:
@@ -79,7 +80,8 @@ class Panier:
         if produit.sku not in self._lignes:
             raise KeyError(produit.sku)
         if not produit.est_disponible(quantite):
-            raise StockInsuffisant(produit.sku, quantite, produit.stock)
+            disponible = getattr(produit, "stock", 0)
+            raise StockInsuffisant(produit.sku, quantite, disponible)
         self._lignes[produit.sku].quantite = quantite
 
     def nombre_articles(self) -> int:
