@@ -6,7 +6,7 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:  # évite un import circulaire : produit.py importe cooperative.py
-    from soukconnect.produit import ProduitEnStock
+    from soukconnect.produit import Produit
 
 
 class Cooperative:
@@ -17,7 +17,7 @@ class Cooperative:
             raise ValueError("Le nom de la coopérative est obligatoire")
         self._nom = nom.strip()
         self._ville = ville.strip()
-        self._produits: list[ProduitEnStock] = []
+        self._produits: list[Produit] = []
 
     @property
     def nom(self) -> str:
@@ -28,11 +28,11 @@ class Cooperative:
         return self._ville
 
     @property
-    def produits(self) -> tuple[ProduitEnStock, ...]:
+    def produits(self) -> tuple[Produit, ...]:
         """Les produits publiés, en lecture seule (un tuple ne se modifie pas)."""
         return tuple(self._produits)
 
-    def publier(self, produit: ProduitEnStock) -> None:
+    def publier(self, produit: Produit) -> None:
         """Ajoute un produit au catalogue de la coopérative."""
         if produit.cooperative is not self:
             raise ValueError("Ce produit appartient à une autre coopérative")

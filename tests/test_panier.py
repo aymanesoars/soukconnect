@@ -26,7 +26,7 @@ def test_un_panier_neuf_est_vide():
     assert panier.sous_total() == Decimal("0")
 
 
-def test_ajouter_un_ProduitEnStock():
+def test_ajouter_un_produit():
     panier = nouveau_panier()
     panier.ajouter(huile(), 2)
     assert panier.nombre_articles() == 2
