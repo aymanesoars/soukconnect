@@ -5,7 +5,7 @@ import pytest
 
 from soukconnect.arbre_prix import ArbrePrix, filtrer_lineaire
 from soukconnect.categories import Categorie
-from soukconnect.produit import ProduitEnStock
+from soukconnect.produit import ProduitEnStock, ProduitNumerique
 
 
 def creer_produit(i: int, prix: int) -> ProduitEnStock:
@@ -28,6 +28,29 @@ def arbre_categories() -> Categorie:
     poterie.ajouter_produit(creer_produit(4, 400))
     ateliers.ajouter_produit(creer_produit(5, 500))
     return catalogue
+
+
+def test_fixture_tp5_avec_produit_numerique_et_stock():
+    racine = Categorie("Catalogue")
+    terroir = racine.ajouter_sous_categorie("Terroir")
+    argan = terroir.ajouter_sous_categorie("Argan")
+    huiles = argan.ajouter_sous_categorie("Huiles")
+    amlou = argan.ajouter_sous_categorie("Amlou")
+    poterie = racine.ajouter_sous_categorie("Décoration").ajouter_sous_categorie("Poterie")
+    ateliers = racine.ajouter_sous_categorie("Ateliers en ligne")
+
+    huiles.ajouter_produit(ProduitEnStock("ARG-250", "Huile", Decimal("149.90"), 10))
+    huiles.ajouter_produit(ProduitEnStock("ARG-500", "Huile", Decimal("269.00"), 4))
+    amlou.ajouter_produit(ProduitEnStock("ARG-310", "Amlou", Decimal("89.00"), 12))
+    terroir.ajouter_produit(ProduitEnStock("MIE-01", "Miel", Decimal("180.00"), 3))
+    poterie.ajouter_produit(ProduitEnStock("POT-12", "Poterie", Decimal("220.00"), 5))
+    ateliers.ajouter_produit(ProduitNumerique("ATL-01", "Atelier tissage", Decimal("150")))
+
+    assert racine.nombre_produits() == 6
+    assert argan.nombre_produits() == 3
+    assert argan.valeur_stock() == Decimal("3643.00")
+    assert ateliers.valeur_stock() == Decimal("0")
+    assert "      Huiles (2)" in racine.afficher()
 
 
 def test_categorie_exige_un_nom():
@@ -165,6 +188,15 @@ def test_arbre_degenere_ne_depasse_pas_la_recursion():
         arbre.inserer(creer_produit(i, i + 1))
     assert arbre.hauteur() == 1200
     assert arbre.maximum() == Decimal("1200")
+
+
+def test_un_arbre_insere_au_hasard_reste_bas():
+    prix = list(range(1, 1001))
+    random.Random(42).shuffle(prix)
+    arbre = ArbrePrix()
+    for i, valeur in enumerate(prix):
+        arbre.inserer(creer_produit(i, valeur))
+    assert arbre.hauteur() < 40
 
 
 @pytest.mark.parametrize("graine", range(20))
