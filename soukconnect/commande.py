@@ -10,7 +10,7 @@ from enum import Enum
 from soukconnect.client import Client
 from soukconnect.exceptions import PanierVide, StockInsuffisant, TransitionInterdite
 from soukconnect.panier import Panier
-from soukconnect.produit import Produit
+from soukconnect.produit import ProduitEnStock
 
 SEUIL_LIVRAISON_GRATUITE = Decimal("500")
 FRAIS_LIVRAISON = Decimal("35")
@@ -38,7 +38,7 @@ TRANSITIONS: dict[StatutCommande, set[StatutCommande]] = {
 class LigneCommande:
     """Une ligne figée au moment de la commande : le prix ne bouge plus."""
 
-    produit: Produit
+    produit: ProduitEnStock
     prix_unitaire: Decimal
     quantite: int
 
@@ -65,7 +65,7 @@ class Commande:
         """Réserve le stock de chaque ligne (tout ou rien), crée la commande, vide le panier."""
         if panier.est_vide():
             raise PanierVide("Le panier est vide")
-        reservees: list[tuple[Produit, int]] = []
+        reservees: list[tuple[ProduitEnStock, int]] = []
         try:
             for ligne in panier.lignes:
                 ligne.produit.reserver(ligne.quantite)

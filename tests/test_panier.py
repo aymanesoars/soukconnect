@@ -5,19 +5,19 @@ import pytest
 from soukconnect.client import Client
 from soukconnect.exceptions import QuantiteInvalide, StockInsuffisant
 from soukconnect.panier import Panier
-from soukconnect.produit import Produit
+from soukconnect.produit import ProduitEnStock
 
 
 def nouveau_panier() -> Panier:
     return Panier(Client("Youssef Alaoui", "youssef@example.ma", "Casablanca"))
 
 
-def huile(stock: int = 10) -> Produit:
-    return Produit("ARG-250", "Huile d'argan 250 ml", Decimal("149.90"), stock)
+def huile(stock: int = 10) -> ProduitEnStock:
+    return ProduitEnStock("ARG-250", "Huile d'argan 250 ml", Decimal("149.90"), stock)
 
 
-def tajine(stock: int = 5) -> Produit:
-    return Produit("POT-12", "Tajine de Safi", Decimal("220.00"), stock)
+def tajine(stock: int = 5) -> ProduitEnStock:
+    return ProduitEnStock("POT-12", "Tajine de Safi", Decimal("220.00"), stock)
 
 
 def test_un_panier_neuf_est_vide():
@@ -26,7 +26,7 @@ def test_un_panier_neuf_est_vide():
     assert panier.sous_total() == Decimal("0")
 
 
-def test_ajouter_un_produit():
+def test_ajouter_un_ProduitEnStock():
     panier = nouveau_panier()
     panier.ajouter(huile(), 2)
     assert panier.nombre_articles() == 2
