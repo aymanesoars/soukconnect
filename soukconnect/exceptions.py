@@ -5,7 +5,7 @@ plutôt qu'une erreur technique générique (ValueError).
 """
 
 
-class ErreurSoukConnect(Exception):
+class ErreurSoukConnect(Exception):  # noqa: N818
     """Racine de toutes les erreurs métier du projet."""
 
 
@@ -31,3 +31,7 @@ class PanierVide(ErreurSoukConnect):
 
 class TransitionInterdite(ErreurSoukConnect):
     """Le statut actuel de la commande n'autorise pas cette action."""
+
+
+class PaiementRefuse(ErreurSoukConnect):
+    """Le moyen de paiement a refusé la transaction."""

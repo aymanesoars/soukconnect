@@ -5,7 +5,7 @@ from __future__ import annotations
 from decimal import Decimal
 
 from soukconnect.client import Client
-from soukconnect.exceptions import QuantiteInvalide, StockInsuffisant
+from soukconnect.exceptions import StockInsuffisant
 from soukconnect.outils import arrondir
 from soukconnect.produit import Produit, verifier_quantite
 
