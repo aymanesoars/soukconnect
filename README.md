@@ -3,11 +3,11 @@
 Plateforme de démonstration mettant en relation les coopératives artisanales marocaines et leurs
 clients. Le projet évolue par travaux pratiques du module M114.
 
-## Travail individuel
+## Mode de travail
 
-Ce dépôt est réalisé individuellement par `@aymanesoars`. L'adaptation des activités de binôme et
-de revue croisée du TP7 reste à confirmer avec l'enseignant. Aucune revue par un binôme n'est
-revendiquée ici.
+Projet réalisé individuellement par `@aymanesoars`. Les modalités d'adaptation des étapes
+collaboratives du TP7 (revue croisée, résolution de conflit et indicateur DORA) restent à confirmer
+avec l'enseignant. Aucune revue par un pair n'est revendiquée.
 
 ## TP8 — choix de la pile
 
