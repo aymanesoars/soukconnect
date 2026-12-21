@@ -1,0 +1,58 @@
+[
+  {
+    "question": "Où est située la coopérative Argan Mogador ?",
+    "source": "cooperatives.md › Argan Mogador"
+  },
+  {
+    "question": "Quelles huiles vend la coopérative d'Essaouira ?",
+    "source": "cooperatives.md › Argan Mogador"
+  },
+  {
+    "question": "Quelle coopérative fabrique la poterie de Safi ?",
+    "source": "cooperatives.md › Fakhar Safi"
+  },
+  {
+    "question": "Qui propose les tapis d'Azilal et les ateliers de tissage ?",
+    "source": "cooperatives.md › Zarbia Azilal"
+  },
+  {
+    "question": "Où trouver des produits artisanaux en cuir à Fès ?",
+    "source": "cooperatives.md › Jeld Fès"
+  },
+  {
+    "question": "Combien de jours faut-il pour expédier un produit en stock ?",
+    "source": "livraison.md › Délais"
+  },
+  {
+    "question": "Quel est le délai de fabrication d'un tapis sur mesure ?",
+    "source": "livraison.md › Délais"
+  },
+  {
+    "question": "Quel est le prix standard d'une livraison ?",
+    "source": "livraison.md › Frais de livraison"
+  },
+  {
+    "question": "À partir de quel montant la livraison devient-elle gratuite ?",
+    "source": "livraison.md › Frais de livraison"
+  },
+  {
+    "question": "Comment suivre une commande payée ?",
+    "source": "livraison.md › Suivi"
+  },
+  {
+    "question": "Quels moyens de paiement peut-on utiliser ?",
+    "source": "paiement.md › Moyens de paiement"
+  },
+  {
+    "question": "Mon numéro de carte est-il conservé ?",
+    "source": "paiement.md › Sécurité du paiement par carte"
+  },
+  {
+    "question": "Comment utiliser un code promo ?",
+    "source": "paiement.md › Codes promo"
+  },
+  {
+    "question": "Comment demander un retour d'article ?",
+    "source": "retours.md › Retours"
+  }
+]
