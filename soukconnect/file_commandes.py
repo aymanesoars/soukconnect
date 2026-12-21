@@ -8,7 +8,7 @@ from collections.abc import Iterator
 from soukconnect.commande import Commande, StatutCommande
 
 
-class FileVide(Exception):
+class FileVide(Exception):  # noqa: N818
     """On a demandé le premier élément d'une file vide."""
 
 

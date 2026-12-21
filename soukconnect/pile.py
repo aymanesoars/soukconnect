@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 
-class PileVide(Exception):
+class PileVide(Exception):  # noqa: N818
     """On a demandé le sommet d'une pile vide."""
 
 
