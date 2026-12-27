@@ -8,12 +8,12 @@
 
 | US | Titre | Points | Développeur | Relecteur binôme | Relecteur croisé | Branche | PR | État |
 |---|---|---:|---|---|---|---|---|---|
-| US-33 | Recherche par mots-clés | 3 | À renseigner | À renseigner | À renseigner | feature/us-33-recherche | — | Implémentée en local |
+| US-33 | Recherche par mots-clés | 3 | @aymanesoars | À confirmer avec l'enseignant | À confirmer avec l'enseignant | feature/us-33-recherche | #3 | Implémentée; CI passée; revue individuelle et indicateurs à confirmer avec l'enseignant |
 | US-… | | | | | | feature/… | #… | À faire |
 
 ## Definition of Done
 
-Tests verts (un par scénario) · lint propre · CI verte · Quality Gate réussie · revue approuvée par deux relecteurs · IA.md à jour.
+Tests verts (un par scénario) · lint propre · CI verte · Quality Gate réussie · revue conforme aux consignes du cours (modalité individuelle à confirmer avec l'enseignant).
 
 ## Daily (5 minutes, à mi-séance)
 
