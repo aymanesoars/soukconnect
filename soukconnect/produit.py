@@ -10,7 +10,7 @@ from soukconnect.cooperative import Cooperative
 from soukconnect.exceptions import QuantiteInvalide, StockInsuffisant
 from soukconnect.outils import arrondir
 
-MOTIF_SKU = re.compile(r"^[A-Z]{3}-[0-9]{2,4}$")  # ex. ARG-250, TAP-01
+MOTIF_SKU = re.compile(r"^[A-Z]{3}-\d{2,4}$", re.ASCII)  # ex. ARG-250, TAP-01
 DELAI_EXPEDITION_JOURS = 3  # préparation + transport, en jours
 
 
@@ -58,8 +58,8 @@ class Produit(ABC):
     def prix(self, valeur: Decimal) -> None:
         if not isinstance(valeur, Decimal):
             raise TypeError("Le prix doit être un Decimal, par exemple Decimal('149.90')")
-        if valeur <= 0:
-            raise ValueError("Le prix doit être strictement positif")
+        if not valeur.is_finite() or valeur <= 0:
+            raise ValueError("Le prix doit être fini et strictement positif")
         self._prix = arrondir(valeur)
 
     @property
@@ -124,8 +124,10 @@ class ProduitEnStock(Produit):
         super().__init__(sku, nom, prix, cooperative)
         if isinstance(stock, bool) or not isinstance(stock, int) or stock < 0:
             raise ValueError("Le stock initial doit être un entier positif ou nul")
-        if poids_kg <= 0:
-            raise ValueError("Un produit physique a un poids strictement positif")
+        if not isinstance(poids_kg, Decimal):
+            raise TypeError("Le poids doit être un Decimal")
+        if not poids_kg.is_finite() or poids_kg <= 0:
+            raise ValueError("Un produit physique a un poids Decimal fini et strictement positif")
         self._stock = stock
         self._poids_kg = poids_kg
 
@@ -191,8 +193,8 @@ class ProduitSurMesure(Produit):
             raise ValueError("Le délai de fabrication est d'au moins un jour")
         if not isinstance(poids_kg, Decimal):
             raise TypeError("Le poids doit être un Decimal")
-        if poids_kg <= 0:
-            raise ValueError("Un produit physique a un poids strictement positif")
+        if not poids_kg.is_finite() or poids_kg <= 0:
+            raise ValueError("Un produit physique a un poids fini et strictement positif")
         self._delai_fabrication_jours = delai_fabrication_jours
         self._poids_kg = poids_kg
 
