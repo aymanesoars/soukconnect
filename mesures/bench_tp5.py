@@ -35,9 +35,7 @@ def generer_produits(n: int, hasard: random.Random) -> list[ProduitEnStock]:
     return produits
 
 
-def generer_intervalles(
-    n: int, hasard: random.Random
-) -> list[tuple[Decimal, Decimal]]:
+def generer_intervalles(n: int, hasard: random.Random) -> list[tuple[Decimal, Decimal]]:
     largeur = Decimal(890 * RESULTATS_ATTENDUS) / n
     return [
         (
@@ -48,9 +46,7 @@ def generer_intervalles(
     ]
 
 
-def requetes_lineaires(
-    produits: list[Produit], intervalles: list[tuple[Decimal, Decimal]]
-) -> None:
+def requetes_lineaires(produits: list[Produit], intervalles: list[tuple[Decimal, Decimal]]) -> None:
     for bas, haut in intervalles:
         filtrer_lineaire(produits, bas, haut)
 
@@ -87,9 +83,7 @@ def par_requete(duree_ms: float) -> float:
 def mesurer_degenerescence() -> list[tuple[int, int, float]]:
     mesures = []
     for n in (1_000, 2_000, 4_000):
-        produits = [
-            ProduitEnStock(sku_numero(i), "Article", Decimal(i + 1), 1) for i in range(n)
-        ]
+        produits = [ProduitEnStock(sku_numero(i), "Article", Decimal(i + 1), 1) for i in range(n)]
         debut = time.perf_counter()
         arbre = construire_arbre(produits)
         duree_ms = (time.perf_counter() - debut) * 1000
@@ -146,9 +140,7 @@ def tracer_resultats(resultats: list[dict[str, int | float]]) -> None:
         ("arbre_ms", "Arbre binaire O(h + k)"),
         ("dichotomie_ms", "Liste triée + bisect O(log n + k)"),
     ):
-        axe.plot(
-            tailles, [float(ligne[cle]) for ligne in resultats], marker="o", label=etiquette
-        )
+        axe.plot(tailles, [float(ligne[cle]) for ligne in resultats], marker="o", label=etiquette)
     axe.set_xscale("log")
     axe.set_yscale("log")
     axe.set_xlabel("Nombre de produits n (échelle log)")
@@ -168,10 +160,7 @@ def main() -> None:
 
     tailles = TAILLES + ([1_000_000] if arguments.grand else [])
     resultats = []
-    print(
-        f"{'n':>9} | {'h':>4} | {'linéaire':>10} | "
-        f"{'arbre':>9} | {'bisect':>9}   (ms/requête)"
-    )
+    print(f"{'n':>9} | {'h':>4} | {'linéaire':>10} | {'arbre':>9} | {'bisect':>9}   (ms/requête)")
     for n in tailles:
         ligne = mesurer_taille(n)
         resultats.append(ligne)
