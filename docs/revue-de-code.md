@@ -1,5 +1,11 @@
 # Grille de revue de code (TP7)
 
+## Statut de la revue
+
+Travail individuel (`@aymanesoars`). Aucune revue humaine par un pair n'est enregistrée ou
+revendiquée. Demander à l'enseignant quelle validation alternative appliquer pour la remise
+individuelle; compléter la grille seulement après une vraie revue.
+
 Règle de bienveillance : on commente le code, jamais la personne. On propose plutôt qu'on impose.
 
 | Critère | Questions à se poser | OK / À revoir | Commentaire |
